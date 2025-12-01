@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!-- basic -->
+   <meta charset="utf-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- mobile metas -->
+   <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+   <!-- site metas -->
+   <title>CM Projects</title>
+   <meta name="keywords" content="">
+   <meta name="description" content="">
+   <meta name="author" content="">
+   <!-- bootstrap css -->
+   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+   <!-- style css -->
+   <link rel="stylesheet" type="text/css" href="css/style.css">
+   <!-- Responsive-->
+   <link rel="stylesheet" href="css/responsive.css">
+   <!-- fevicon -->
+   <link rel="icon" href="images/fevicon.png" type="image/gif" />
+   <!-- Scrollbar Custom CSS -->
+   <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+   <!-- fonts -->
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+   <!-- font awesome css -->
+   <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
+</head>
+<style>
+   .cncapp-container {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px;
+   }
+   .cncapp-title {
+      color: #f8ca29;
+      font-size: 40px;
+      font-weight: bold;
+      margin-top: 55px;
+      margin-bottom: 0px;
+      text-align: center;
+   }
+   .cncapp-byline {
+      font-size: 14px;
+      color: #666;
+      margin-top: 0;
+      margin-bottom: 20px;
+      text-align: center;
+   }
+   .cncapp-image {
+      width: 40%;
+   }
+   .cncapp-image img {
+      width: 100%;
+      height: auto;
+   }
+   .cncapp-text {
+      width: 55%;
+      padding-left: 20px;
+      margin-top: 0;
+      display: center;
+      align-items: flex-start;
+   }
+   .cncapp-extra-text {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+   }
+   .technical-data-text{
+      margin-top: 15px;
+      margin-bottom: 15px;
+   }
+   
+/* === LIGHTBOX === */
+.lightbox {
+   display: none;
+   position: fixed;
+   z-index: 9999;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background: rgba(0,0,0,0.85);
+   justify-content: center;
+   align-items: center;
+   opacity: 0;
+   transition: opacity 0.3s ease;
+}
+
+.lightbox.show {
+   display: flex;
+   opacity: 1;
+}
+
+/* Imagen ampliada */
+.lightbox-content {
+   max-width: 90%;
+   max-height: 90%;
+   border-radius: 10px;
+   box-shadow: 0 0 20px rgba(0,0,0,0.6);
+   transform: scale(0.9);
+   opacity: 0;
+   transition: transform 0.3s ease, opacity 0.3s ease;
+   z-index: 10001;
+}
+
+.lightbox.show .lightbox-content {
+   transform: scale(1);
+   opacity: 1;
+}
+
+/* Botón cerrar (X) */
+.lightbox-close {
+   position: absolute;
+   top: 20px;
+   right: 40px;
+   font-size: 50px;
+   font-weight: bold;
+   color: #fff;
+   cursor: pointer;
+   z-index: 10002;
+}
+
+/* Flechas navegación */
+.lightbox-arrow {
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   font-size: 50px;
+   color: #fff;
+   cursor: pointer;
+   padding: 10px 15px;
+   z-index: 10002;
+   user-select: none;
+}
+
+.lightbox-prev {
+   left: 40px;
+}
+
+.lightbox-next {
+   right: 40px;
+}
+
+.lightbox-arrow:hover,
+.lightbox-close:hover {
+   color: #f5c729;
+}
+
+
+
+   .software-images {
+      display: flex-start;
+      justify-content: space-between;
+      text-align: center;
+      gap:0px;
+      margin-top: 0px;
+   }
+
+   .software-images img {
+      width: 70px; /* Ajusta el tamaño de las imágenes */
+      height: auto;
+      transition: transform 0.3s;
+   }
+   .software-images img:hover {
+      transform: scale(1.1); /* Agranda ligeramente al pasar el ratón */
+   }
+
+   .see-more-btn {
+      text-align: center;
+      margin-top: -20px;
+      margin-bottom: 30px;
+   }
+
+   .see-more-btn button {
+      background-color: #FF9008; /* Color amarillo */
+      color: white;
+      border: none;
+      padding: 20px 140px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+   }
+
+   .see-more-btn button:hover {
+      background-color: #FF5F00; /* Cambia el color al pasar el ratón */
+   }
+
+   /* Estilos para la sección desplegable */
+   .extra-content {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+      transition: max-height 0.5s ease-in-out;
+   }
+
+   .extra-content img {
+      width: 100%;
+      margin: 10px;
+   }
+
+   .extra-content p {
+      font-size: 18px;
+      margin-top: 10px;
+   }
+
+</style>
+<body>
+   <!-- header section start -->
+   <div class="header_section header_bg">
+      <div class="container">
+         <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="logo"><a href="index.html"><img src="images/logo.png"></a></div>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+               <ul class="navbar-nav ml-auto">
+                  <li class="nav-item">
+                     <a class="nav-link" href="index.html">Home</a>
+                  </li>
+                  <li class="nav-item">
+                     <a class="nav-link" href="about.html">About</a>
+                  </li>
+                  <li class="nav-item">
+                     <a class="nav-link" href="portfolio.html">Portfolio</a>
+                  </li>
+                  <li class="nav-item">
+                     <a class="nav-link" href="service.html">Service</a>
+                  </li>
+               
+                  <li class="nav-item">
+                     <a class="nav-link" href="contact.html">Contact Me</a>
+                  </li>
+               </ul>
+            </div>
+         </nav>
+      </div>
+   </div>
+   <!-- header section end -->
+
+   <!-- CM Projects content section start -->
+   <div class="ux_content_section layout_padding">
+      <br>
+      <br><br>
+      <div class="col-sm-12">
+         <h1 class="portfolio_taital">CM <span class="portfolio_taital_1">PROJECTS</span></h1>
+      </div>
+      </h2>
+      <br>
+      <br>
+      <br><br>
+      <br>
+       <!-- Contenedor de 3 filas y 3 columnas de imágenes -->
+       <div class="image-grid">
+         <div class="row">
+            <div class="col">
+               <img src="images/CMProjects.png" alt="Sample Image">
+            </div>
+            <div class="col">
+               <img src="images/MundialSingapur.jpg" alt="Sample Image">
+            </div>
+            <div class="col">
+               <img src="images/PresentacionEntrenadores.jpg" alt="Sample Image">
+            </div>
+         </div><br>
+         <br><br>
+         <div class="row">
+            <div class="col">
+               <img src="images/Presentacion club.jpg" alt="Sample Image">
+            </div>
+            <div class="col">
+               <img src="images/Equipación_1.jpg" alt="Sample Image">
+            </div><br>
+            <br><br>
+            <div class="col">
+               <img src="images/Escuela Septiembre5.jpg" alt="Sample Image">
+            </div>
+         </div><br>
+         <br><br>
+         
+         </div>
+         <div class="image-grid2">
+         <div class="row">
+            <div class="col">
+               <img src="images/CartellMaster_Cornella.jpg" alt="Sample Image">
+            </div>
+         </div><br><br></div>
+         <!-- Botón "See more" -->
+         <div class="see-more-btn">
+            <button id="seeMoreBtnCNCApp" onclick="window.open('https://www.instagram.com/cncornella/', '_blank');">See more</button>
+        </div>
+        
+      </div>
+   </div>
+   <!-- CM Projects content section end -->
+
+
+   <!-- copyright section start -->
+   <div class="copyright_section">
+      <div class="container">
+         <p class="copyright_text">2024 All Rights Reserved. Design by Adrián Martín</p>
+      </div>
+   </div>
+   <!-- copyright section end -->
+
+   <!-- Javascript files-->
+   <script src="js/jquery.min.js"></script>
+   <script src="js/popper.min.js"></script>
+   <script src="js/bootstrap.bundle.min.js"></script>
+   <script src="js/jquery-3.0.0.min.js"></script>
+   <script src="js/plugin.js"></script>
+   <!-- sidebar -->
+   <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+   <script src="js/custom.js"></script>
+
+
+   <!-- Lightbox (imagen ampliada) -->
+<div id="lightbox" class="lightbox">
+   <span id="closeLightbox" class="lightbox-close">&times;</span>
+   <img id="lightboxImg" class="lightbox-content">
+</div>
+
+
+<script>
+   // Abrir imagen grande al hacer clic
+   document.querySelectorAll("img").forEach(img => {
+      img.addEventListener("click", function () {
+         document.getElementById("lightboxImg").src = this.src;
+         document.getElementById("lightbox").style.display = "flex";
+      });
+   });
+
+   // Cerrar al hacer clic en la cruz
+   document.getElementById("closeLightbox").addEventListener("click", function (event) {
+      event.stopPropagation(); // Evita que cierre inmediatamente por el overlay
+      document.getElementById("lightbox").style.display = "none";
+   });
+
+   // Cerrar al hacer clic fuera de la imagen
+   document.getElementById("lightbox").addEventListener("click", function (e) {
+      if (e.target.id === "lightbox") {
+         this.style.display = "none";
+      }
+   });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+   // Solo las imágenes de las galerías, no el logo, etc.
+   const galleryImages = document.querySelectorAll('.image-grid img, .image-grid2 img');
+   const lightbox = document.getElementById('lightbox');
+   const lightboxImg = document.getElementById('lightboxImg');
+   const closeBtn = document.getElementById('closeLightbox');
+   const prevBtn = document.getElementById('prevLightbox');
+   const nextBtn = document.getElementById('nextLightbox');
+
+   let currentIndex = 0;
+
+   function openLightbox(index) {
+      currentIndex = index;
+      const img = galleryImages[currentIndex];
+      lightboxImg.src = img.src;
+      lightbox.classList.add('show');
+   }
+
+   function closeLightbox() {
+      lightbox.classList.remove('show');
+      // pequeño delay para que acabe la transición antes de ocultar
+      setTimeout(() => {
+         lightbox.style.display = 'none';
+      }, 300);
+   }
+
+   function showNext() {
+      currentIndex = (currentIndex + 1) % galleryImages.length;
+      lightboxImg.src = galleryImages[currentIndex].src;
+   }
+
+   function showPrev() {
+      currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+      lightboxImg.src = galleryImages[currentIndex].src;
+   }
+
+   // Click en miniaturas → abrir lightbox
+   galleryImages.forEach((img, index) => {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', function () {
+         lightbox.style.display = 'flex'; // se necesita antes de la transición
+         // pequeño truco para forzar reflow y que la transición funcione
+         void lightbox.offsetWidth;
+         openLightbox(index);
+      });
+   });
+
+   // Cerrar con la X
+   closeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeLightbox();
+   });
+
+   // Cerrar al hacer click fuera de la imagen
+   lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) {
+         closeLightbox();
+      }
+   });
+
+   // Navegar con flechas
+   nextBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      showNext();
+   });
+
+   prevBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      showPrev();
+   });
+
+   // Teclas: ESC para cerrar, flechas para navegar
+   window.addEventListener('keydown', function (e) {
+      if (lightbox.classList.contains('show')) {
+         if (e.key === 'Escape') {
+            closeLightbox();
+         } else if (e.key === 'ArrowRight') {
+            showNext();
+         } else if (e.key === 'ArrowLeft') {
+            showPrev();
+         }
+      }
+   });
+
+});
+</script>
+
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox">
+   <span id="closeLightbox" class="lightbox-close">&times;</span>
+   <span id="prevLightbox" class="lightbox-arrow lightbox-prev">&#10094;</span>
+   <img id="lightboxImg" class="lightbox-content">
+   <span id="nextLightbox" class="lightbox-arrow lightbox-next">&#10095;</span>
+</div>
+
+</body>
+</html>

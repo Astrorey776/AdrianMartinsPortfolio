@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <!-- basic -->
+   <meta charset="utf-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <!-- mobile metas -->
+   <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+   <!-- site metas -->
+   <title>UX Screen</title>
+   <meta name="keywords" content="">
+   <meta name="description" content="">
+   <meta name="author" content="">
+   <!-- bootstrap css -->
+   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+   <!-- style css -->
+   <link rel="stylesheet" type="text/css" href="css/style.css">
+   <!-- Responsive-->
+   <link rel="stylesheet" href="css/responsive.css">
+   <!-- fevicon -->
+   <link rel="icon" href="images/fevicon.png" type="image/gif" />
+   <!-- Scrollbar Custom CSS -->
+   <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+   <!-- fonts -->
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+   <!-- font awesome css -->
+   <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
+   <style>
+      .cncapp-container {
+         display: flex;
+         align-items: flex-start;
+         justify-content: space-between;
+         padding: 20px;
+      }
+      .cncapp-title {
+         color: #f8ca29;
+         font-size: 40px;
+         font-weight: bold;
+         margin-top: 55px;
+         margin-bottom: 0px;
+         text-align: center;
+      }
+      .cncapp-byline {
+         font-size: 14px;
+         color: #666;
+         margin-top: 0;
+         margin-bottom: 20px;
+         text-align: center;
+      }
+      .cncapp-image {
+         width: 40%;
+      }
+      .cncapp-image img {
+         width: 100%;
+         height: auto;
+      }
+
+/* === LIGHTBOX === */
+.lightbox {
+   display: none;
+   position: fixed;
+   z-index: 9999;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background: rgba(0,0,0,0.85);
+   justify-content: center;
+   align-items: center;
+   opacity: 0;
+   transition: opacity 0.3s ease;
+}
+
+.lightbox.show {
+   display: flex;
+   opacity: 1;
+}
+
+/* Imagen ampliada */
+/* Imagen ampliada */
+.lightbox-content {
+   max-width: 90%;
+   max-height: 90%;
+   border-radius: 10px;
+   box-shadow: 0 0 20px rgba(0,0,0,0.6);
+   opacity: 0;
+   transition: transform 0.2s ease, opacity 0.3s ease;
+   z-index: 10001;
+   cursor: zoom-in; /* Lupa cuando no hay zoom */
+   transform: translate(0, 0) scale(1);
+}
+
+.lightbox.show .lightbox-content {
+   opacity: 1;
+}
+
+/* Cuando hay zoom activado */
+.lightbox-content.zoomed {
+   cursor: grab;
+}
+
+/* Mientras arrastras */
+.lightbox-content.zoomed.dragging {
+   cursor: grabbing;
+}
+
+
+
+/* Botón cerrar (X) */
+.lightbox-close {
+   position: absolute;
+   top: 20px;
+   right: 40px;
+   font-size: 50px;
+   font-weight: bold;
+   color: #fff;
+   cursor: pointer;
+   z-index: 10002;
+}
+
+/* Flechas navegación */
+.lightbox-arrow {
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   font-size: 50px;
+   color: #fff;
+   cursor: pointer;
+   padding: 10px 15px;
+   z-index: 10002;
+   user-select: none;
+}
+
+.see-more-btn {
+   text-align: center;
+   margin-top: 20px;
+
+   /* NUEVO para alinear en fila */
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 10px; /* separación entre botones */
+}
+
+/* Botones de tienda (enlaces con imagen) */
+.store-btn img {
+   height: 40px;        /* ajusta el tamaño del badge */
+   width: auto;
+   display: block;
+   transition: transform 0.2s ease;
+}
+
+.store-btn img:hover {
+   transform: scale(1.05);
+}
+
+
+.lightbox-prev {
+   left: 40px;
+}
+
+.lightbox-next {
+   right: 40px;
+}
+
+.lightbox-arrow:hover,
+.lightbox-close:hover {
+   color: #f5c729;
+}
+
+
+      .cncapp-text {
+         width: 55%;
+         padding-left: 20px;
+         margin-top: 0;
+         display: center;
+         align-items: flex-start;
+      }
+      .cncapp-extra-text {
+         text-align: center;
+         font-size: 20px;
+         font-weight: bold;
+         margin-bottom: 10px;
+      }
+      .technical-data-text{
+         margin-top: 15px;
+         margin-bottom: 15px;
+      }
+      .software-images {
+         display: flex-start;
+         justify-content: space-between;
+         text-align: center;
+         gap:0px;
+         margin-top: 0px;
+      }
+      .software-images img {
+         width: 70px; /* Ajusta el tamaño de las imágenes */
+         height: auto;
+         transition: transform 0.3s;
+      }
+      .software-images img:hover {
+         transform: scale(1.1); /* Agranda ligeramente al pasar el ratón */
+      }
+
+      .see-more-btn {
+         text-align: center;
+         margin-top: 20px;
+      }
+
+      .see-more-btn button {
+         background-color: #FF9008; /* Color amarillo */
+         color: white;
+         border: none;
+         padding: 10px 20px;
+         font-size: 16px;
+         font-weight: bold;
+         border-radius: 5px;
+         cursor: pointer;
+         transition: background-color 0.3s;
+      }
+
+      .see-more-btn button:hover {
+         background-color: #FF5F00; /* Cambia el color al pasar el ratón */
+      }
+
+      /* Estilos para la sección desplegable */
+      .extra-content {
+         display: none;
+         margin-top: 20px;
+         text-align: center;
+         transition: max-height 0.5s ease-in-out;
+      }
+
+      .extra-content img {
+         width: 100%;
+         margin: 10px;
+      }
+
+      .extra-content p {
+         font-size: 18px;
+         margin-top: 10px;
+      }
+
+   </style>
+</head>
+<body>
+   <!-- header section start -->
+   <div class="header_section header_bg">
+      <div class="container">
+         <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="logo"><a href="index.html"><img src="images/logo.png"></a></div>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+               <ul class="navbar-nav ml-auto">
+                  <li class="nav-item">
+                     <a class="nav-link" href="index.html">Home</a>
+                  </li>
+                  <li class="nav-item">
+                     <a class="nav-link" href="about.html">About</a>
+                  </li>
+                  <li class="nav-item">
+                     <a class="nav-link" href="portfolio.html">Portfolio</a>
+                  </li>
+                  <li class="nav-item">
+                     <a class="nav-link" href="service.html">Service</a>
+                  </li>
+                  
+                  <li class="nav-item">
+                     <a class="nav-link" href="contact.html">Contact Me</a>
+                  </li>
+               </ul>
+            </div>
+         </nav>
+      </div>
+   </div>
+   <!-- header section end -->
+   <!-- UX content section start -->
+   <div class="ux_content_section layout_padding">
+      <div class="container">
+         <br>
+         <br>
+         <h1 class="portfolio_taital">CN CORNELLÀ <span class="portfolio_taital_1">APP</span></h1>
+         <!-- Contenedor con imagen a la izquierda y texto a la derecha -->
+         <div class="cncapp-container">
+            <div class="cncapp-image">
+               <img src="images/CNCApp_Screen1.png"class="zoomable"  alt="CNCApp Screen 1">
+               <p class="cncapp-byline">By Adrián Martín | July, 2024 - Until today</p>
+            </div>
+            <div class="cncapp-text">
+               <p class="cncapp-extra-text">Get ready to experience the future of sports management!</p>
+               <p>
+                  Welcome to the Club Natació Cornellà app. Here you can find all the information related to the club, including competitions, calls, events, results and more. With this app, you will have exclusive access to updated and personalized content, all at your fingertips.
+               </p>
+               <p class="technical-data-text"><strong>Working hours:</strong> +250h</p>
+               <p class="technical-data-text"><strong>My work:</strong> Design and programming of the entire application. The most difficult part of the project is getting the app synchronized with the cloud and the work and dedication involved in creating an application alone.<br>Available on Apple Store and Google Play! Download now! </p>
+               <p class="technical-data-text"><strong>Software used:</strong> </p>
+
+               <!-- Aquí está la fila de imágenes -->
+               <div class="software-images">
+                  <img src="images/Figma.png" alt="Figma" title="Figma">
+                  <img src="images/Photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop">
+                  <img src="images/Visual.png" alt="Visual Studio" title="Visual Studio">
+                  <img src="images/Flutter.png" alt="Flutter" title="Flutter">
+                  <img src="images/Firebase.png" alt="Google Firebase" title="Google Firebase">
+                  <img src="images/Drive.png" alt="Google Drive" title="Google Drive">
+               </div>
+               <!-- Botón "See more" -->
+               <div class="see-more-btn">
+   <!-- Botón See more -->
+   <button id="seeMoreBtnCNCApp">See more</button>
+
+   <!-- Botón Google Play -->
+   <a href="https://play.google.com/store/apps/details?id=com.cncornellaapp.flutterbase" 
+      target="_blank" 
+      class="store-btn">
+      <img src="images/GooglePlay.png">
+   </a>
+
+   <!-- Botón App Store -->
+   <a href="https://apps.apple.com/es/app/cn-cornellà/id6737766358?l=ca" 
+      target="_blank" 
+      class="store-btn">
+      <img src="images/AppStore.png">
+   </a>
+</div>
+
+            </div>
+         </div>
+
+         <!-- Contenido extra que se desplegará al hacer clic -->
+         <div class="extra-content" id="extraContentCNCApp">
+            <h1 class="portfolio_subtitle">Release version</h1><br><br>
+           <img src="images/CNCApp Portfolio.png" alt="Extra Image 1" style="width: 85%; height: auto;" class="zoomable">
+<img src="images/CNCApp Portfolio2.png" alt="Extra Image 2" style="width: 85%; height: auto;" class="zoomable">
+<br><br>
+            <h1 class="portfolio_subtitle">2.0 Update</h1>
+<p class="intro-text">
+  One year after the app's launch, update 2.0 was released, focusing on enhancing the user experience (UX) and improving the visual and functional quality of the interface (UI). Thanks to user feedback and the experience gained in this field, we can highlight some of the improvements:
+<br><br></p>
+
+<ul class="update-details">
+  <li><span class="bold">Complete redesign of the visual architecture,</span> applying design principles, clear typographic hierarchy and a more accessible colour scheme consistent with the club's identity.</li>
+
+  <li><span class="bold">Optimisation of navigation flows,</span> reducing unnecessary steps and applying more intuitive interaction patterns based on Nielsen heuristics.</li>
+
+  <li><span class="bold">Improvements in accessibility</span>, including greater contrast, enlargement of tactile areas, and incorporation of micro-interactions that facilitate understanding of the interface.</li>
+
+  <li><span class="bold">Implementation of a more responsive and adaptive design,</span> ensuring a smooth experience across different resolutions for both Android and iOS devices.</li>
+
+  <li><span class="bold">Complete review of the information architecture,</span> reorganising key content (competitions, results, PDF documents, club links, etc.) to facilitate the location and prioritisation of information.</li>
+
+  <li><span class="bold">Optimisation of perceived performance,</span> reducing loading times to minimise the feeling of waiting.</li>
+
+  <li><span class="bold">Refined iconography and interactive elements,</span> using consistent, scalable components aligned with Human Interface Design guidelines.</li>
+</ul><br><br>
+<h1 class="portfolio_subtitle">Improvements</h1><br><br>
+<img src="images/CNCApp Portfolio5.png" alt="Extra Image 3" style="width: 85%; height: auto;" class="zoomable">
+<img src="images/Team Screens.png" alt="Extra Image 4" style="width: 85%; height: auto;" class="zoomable">
+<img src="images/Calendar.png" alt="Extra Image 5" style="width: 85%; height: auto;" class="zoomable">
+<img src="images/CNCApp Portfolio6.png" alt="Extra Image 6" style="width: 85%; height: auto;" class="zoomable">
+
+
+        </div>
+         <br>
+         <br>
+
+<div class="container">
+         <br>
+         <br>
+         <h1 class="portfolio_taital">VITTO <span class="portfolio_taital_1">APP</span></h1>
+         <!-- Contenedor con imagen a la izquierda y texto a la derecha -->
+         <div class="cncapp-container">
+            <div class="cncapp-image">
+               <img src="images/App Logo.png"class="zoomable" alt="VITTO APP" class="zoomable">
+               <p class="cncapp-byline">By Adrián Martín | September, 2024 - September, 2025</p>
+            </div>
+            <div class="cncapp-text">
+               <p class="cncapp-extra-text">Is it possible to acquire good habits by using new technologies?</p>
+               <p>
+                 This final degree project addresses an issue that affects a high percentage of children in Catalonia, Spain and around the world, with negative consequences on both a physical and psychological level. This condition is linked to a sedentary lifestyle, poor diet and socio-economic factors. That is why innovative solutions are needed to promote healthy habits from an early age. This project proposes the design of the user experience (UX) and user interface (UI) of a gamified application aimed at children between the ages of 7 and 10.
+
+<br><br>The main objective is to create an interactive prototype that motivates children to incorporate physical activity and balanced eating routines through video game mechanics. Specific objectives include establishing a UX strategy tailored to children's motivation, developing game mechanics such as rewards, levels and avatar customisation, and designing clear, accessible and secure interfaces that are easy for the target audience to understand and use. In addition, the aim is to involve families and legal guardians through parental control and monitoring functions.</p>
+               <p class="technical-data-text"><strong>Working hours:</strong> +400h</p>
+               <p class="technical-data-text"><strong>My work:</strong> Research work, low, medium and high fidelity wireframe design. Prototyping, user personas, time management and testing phase implementation.
+ </p>
+               <p class="technical-data-text"><strong>Software used:</strong> </p>
+
+               <!-- Aquí está la fila de imágenes -->
+               <div class="software-images">
+                  <img src="images/Figma.png" alt="Figma" title="Figma">
+                  <img src="images/Photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop">
+                  <img src="images/Drive.png" alt="Google Drive" title="Google Drive">
+                  <img src="images/Forms.png" alt="Google Forms" title="Google Forms">
+               </div>
+               <!-- Botón "See more" -->
+               <div class="see-more-btn">
+                  <button id="seeMoreBtnVitto">See more</button>
+               </div>
+            </div>
+            
+
+            
+         </div>
+         <div class="extra-content" id="extraContentVitto">
+  <!-- GRID DE 3 FILAS x 2 COLUMNAS -->
+<div class="vitto-grid">
+   <div><img src="images/Start Screens.png"class="zoomable" alt=""></div>
+   <div><img src="images/Main Screens.png"class="zoomable" alt=""></div>
+   <div><img src="images/Tip Screens.png"class="zoomable" alt=""></div>
+   <div><img src="images/Doctor Screens.png"class="zoomable" alt=""></div>
+   <div><img src="images/Settings Screen.png"class="zoomable" alt=""></div>
+   <div><img src="images/Forms Screen.png"class="zoomable"alt=""></div>
+   
+</div>
+<div><img src="images/Scan Screens.png"class="zoomable"style="width:75%; height:auto;"></div>
+<br><br>
+
+<p>You can find all the UX/UI methods, processes, and strategies by clicking the button below! </p>
+   <div class="download-btn">
+  <a href="images/TFG.pdf" download class="download-btn">
+  Download the project!
+</a>
+</div>
+<br><br><br><br>
+</div>
+
+         
+
+        
+
+         <h1 class="portfolio_taital">TALKATIVE <span class="portfolio_taital_1">ADVENTURE</span></h1>
+         <!-- Contenedor con imagen a la izquierda y texto a la derecha -->
+         <div class="cncapp-container">
+            <div class="cncapp-image">
+               <img src="images/Talkative_Screen1.png"class="zoomable" alt="Talkative Adventure Screen 1">
+               <p class="cncapp-byline">By Adrián Martín | November, 2022 - January, 2022</p>
+            </div>
+            <div class="cncapp-text">
+               <p class="cncapp-extra-text">Welcome to Talkative Adventure!</p>
+               <p>
+                  In this app, children can improve their speech skills while having fun. Here you will find interactive activities designed by specialists, games, challenges and more, all to help in their speech therapy progress. With this app, the little ones will have exclusive access to personalized and updated content, adapted to their developmental needs, all at their fingertips!
+               </p>
+               <p class="technical-data-text"><strong>Working hours:</strong> +35h</p>
+               <p class="technical-data-text"><strong>My work:</strong> Design of the entire UX/UI and Figma prototyping of the application. The most “difficult” part of this project was learning how to handle new software such as Adobe Illustrator or Figma. </p>
+               <p class="technical-data-text"><strong>Software used:</strong> </p>
+
+               <!-- Aquí está la fila de imágenes -->
+               <div class="software-images">
+                  <img src="images/Figma.png" alt="Figma" title="Figma">
+                  <img src="images/Photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop">
+                  <img src="images/Ilustrator.png" alt="Adobe Illustrator" title="Adobe Illustrator">
+                  <img src="images/Drive.png" alt="Google Drive" title="Google Drive">
+               </div>
+               <!-- Botón "See more" -->
+               <div class="see-more-btn">
+                  <button id="seeMoreBtnTalkative">See more</button>
+               </div>
+            </div>
+         </div>
+
+         <!-- Contenido extra que se desplegará al hacer clic -->
+         <div class="extra-content" id="extraContentTalkative">
+            <img src="images/Talkative Adventure Portfolio.png"class="zoomable" alt="Extra Image 1">
+            <img src="images/Talkative Adventure Portfolio2.jpg" class="zoomable"alt="Extra Image 2">
+         </div>
+
+         <h1 class="portfolio_taital">MY <span class="portfolio_taital_1">PORTFOLIO</span></h1>
+         <!-- Contenedor con imagen a la izquierda y texto a la derecha -->
+         <div class="cncapp-container">
+            <div class="cncapp-image">
+               <img src="images/MyPortfolio.jpg"class="zoomable" alt="Home Page screenshot">
+               <p class="cncapp-byline">By Adrián Martín | September, 2024 - Until today</p>
+            </div>
+            <div class="cncapp-text">
+               <p class="cncapp-extra-text">Welcome to my portfolio!</p>
+               <p>
+                  Passionate about technology and digital innovation, I specialize in developing tailored solutions that enhance user experiences. From mobile apps to dynamic websites, my portfolio showcases projects driven by creativity, precision, and continuous improvement. With a focus on clean design and functional performance
+               </p>
+               <p class="technical-data-text"><strong>Working hours:</strong> +40h</p>
+               <p class="technical-data-text"><strong>My work:</strong> Design and prototype the entire website to make it as intuitive and visual as possible. Programming the whole website using HTML, CSS and java. </p>
+               <p class="technical-data-text"><strong>Software used:</strong> </p>
+
+               <!-- Aquí está la fila de imágenes -->
+               <div class="software-images">
+                  <img src="images/Figma.png" alt="Figma" title="Figma">
+                  <img src="images/Photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop">
+                  <img src="images/Visual.png" alt="Visual Studio" title="Visual Studio">
+                  
+               </div>
+            </div>
+         </div>
+
+         <br>
+         <br>
+         <h1 class="portfolio_taital">CN CORNELLÀ <span class="portfolio_taital_1">WEB</span></h1>
+         <!-- Contenedor con imagen a la izquierda y texto a la derecha -->
+         <div class="cncapp-container">
+            <div class="cncapp-image">
+               <img src="images/Home_Page.jpg"class="zoomable" alt="Home Page screenshot">
+               <p class="cncapp-byline">By Adrián Martín | September, 2024 - Until today</p>
+            </div>
+            <div class="cncapp-text">
+               <p class="cncapp-extra-text">Join the wave of innovation!</p>
+               <p>
+                  This website has been designed for the welcome portal of Club Natació Cornellà. Here you can find all kinds of information about the club, from contact information to news from the club itself.<br><br>It is still a project that is being carried out and has not yet been completed. 
+               </p>
+               <p class="technical-data-text"><strong>Working hours:</strong> +25h</p>
+               <p class="technical-data-text"><strong>My work:</strong> Designing and programming the entire website from scratch, renewing and improving the UX/UI that we saw in the previous website. We can highlight the order and use of the colour palette for this project. </p>
+               <p class="technical-data-text"><strong>Software used:</strong> </p>
+
+               <!-- Aquí está la fila de imágenes -->
+               <div class="software-images">
+                  <img src="images/Figma.png" alt="Figma" title="Figma">
+                  <img src="images/Photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop">
+                  <img src="images/Visual.png" alt="Visual Studio" title="Visual Studio">
+               </div>
+                <div class="see-more-btn">
+            <button id="seeMoreBtnCNCApp" onclick="window.open('https://cncornella.com/', '_blank');">Web Page</button>
+        </div>
+            </div>
+         </div>
+         <!-- Botón "See more" -->
+        
+         <br>
+         <br>
+         
+         <!-- Contenido extra que se desplegará al hacer clic -->
+         <div class="extra-content" id="extraContentTalkative">
+            <img src="images/Talkative Adventure Portfolio.png" class="zoomable"alt="Extra Image 1">
+            <img src="images/Talkative Adventure Portfolio2.png"class="zoomable" alt="Extra Image 2">
+         </div>
+
+      </div>
+   </div>
+   <!-- UX content section end -->
+
+
+   <!-- copyright section start -->
+   <div class="copyright_section">
+      <div class="container">
+         <p class="copyright_text">2024 All Rights Reserved. Design by Adrián Martín</p>
+      </div>
+   </div>
+   <!-- copyright section end -->
+
+   <!-- Javascript files-->
+   <script src="js/jquery.min.js"></script>
+   <script src="js/popper.min.js"></script>
+   <script src="js/bootstrap.bundle.min.js"></script>
+   <script src="js/jquery-3.0.0.min.js"></script>
+   <script src="js/plugin.js"></script>
+   <!-- sidebar -->
+   <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+   <script src="js/custom.js"></script>
+
+   <!-- Script para mostrar/ocultar contenido extra -->
+   <script>
+      document.getElementById("seeMoreBtnCNCApp").addEventListener("click", function() {
+         var extraContentCNCApp = document.getElementById("extraContentCNCApp");
+         if (extraContentCNCApp.style.display === "none" || extraContentCNCApp.style.display === "") {
+            extraContentCNCApp.style.display = "block";
+            this.textContent = "See less";
+         } else {
+            extraContentCNCApp.style.display = "none";
+            this.textContent = "See more";
+         }
+      });
+
+      document.getElementById("seeMoreBtnTalkative").addEventListener("click", function() {
+         var extraContentTalkative = document.getElementById("extraContentTalkative");
+         if (extraContentTalkative.style.display === "none" || extraContentTalkative.style.display === "") {
+            extraContentTalkative.style.display = "block";
+            this.textContent = "See less";
+         } else {
+            extraContentTalkative.style.display = "none";
+            this.textContent = "See more";
+         }
+      });
+
+      document.getElementById("seeMoreBtnVitto").addEventListener("click", function() {
+    var extraContentVitto = document.getElementById("extraContentVitto");
+    if (extraContentVitto.style.display === "none" || extraContentVitto.style.display === "") {
+        extraContentVitto.style.display = "block";
+        this.textContent = "See less";
+    } else {
+        extraContentVitto.style.display = "none";
+        this.textContent = "See more";
+    }
+});
+
+   </script>
+
+   <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+   // SOLO las imágenes que tengan la clase "zoomable"
+   const galleryImages = document.querySelectorAll('.ux_content_section img.zoomable');
+   const lightbox = document.getElementById('lightbox');
+   const lightboxImg = document.getElementById('lightboxImg');
+   const closeBtn = document.getElementById('closeLightbox');
+
+   let currentIndex = 0;
+
+   // 👇 Variables para zoom y desplazamiento
+   let isZoomed = false;
+   let scale = 2;            // Nivel de zoom (prueba con 1.8, 2.5, etc.)
+   let translateX = 0;
+   let translateY = 0;
+
+   let isDragging = false;
+   let startX = 0;
+   let startY = 0;
+   let startTranslateX = 0;
+   let startTranslateY = 0;
+
+   function applyTransform() {
+      if (isZoomed) {
+         lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      } else {
+         lightboxImg.style.transform = 'translate(0px, 0px) scale(1)';
+      }
+   }
+
+   function openLightbox(index) {
+      currentIndex = index;
+      const img = galleryImages[currentIndex];
+
+      // Reset zoom y posición cada vez que se abre
+      isZoomed = false;
+      translateX = 0;
+      translateY = 0;
+      lightboxImg.classList.remove('zoomed', 'dragging');
+      applyTransform();
+
+      lightboxImg.src = img.src;
+      lightbox.style.display = 'flex';
+      void lightbox.offsetWidth; // forzar reflow
+      lightbox.classList.add('show');
+   }
+
+   function closeLightbox() {
+      lightbox.classList.remove('show');
+      isZoomed = false;
+      translateX = 0;
+      translateY = 0;
+      lightboxImg.classList.remove('zoomed', 'dragging');
+      applyTransform();
+
+      setTimeout(() => {
+         lightbox.style.display = 'none';
+      }, 300);
+   }
+
+   // Click en las miniaturas → abrir lightbox
+   galleryImages.forEach((img, index) => {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', function () {
+         openLightbox(index);
+      });
+   });
+
+   // Click en la imagen ampliada → toggle zoom
+   lightboxImg.addEventListener('click', function (e) {
+      e.stopPropagation(); // para que no cierre el lightbox
+      isZoomed = !isZoomed;
+
+      if (isZoomed) {
+         translateX = 0;
+         translateY = 0;
+         lightboxImg.classList.add('zoomed');
+      } else {
+         translateX = 0;
+         translateY = 0;
+         lightboxImg.classList.remove('zoomed', 'dragging');
+      }
+
+      applyTransform();
+   });
+
+   // 🖱️ Drag con ratón cuando hay zoom
+   lightboxImg.addEventListener('mousedown', function (e) {
+      if (!isZoomed) return;
+
+      isDragging = true;
+      lightboxImg.classList.add('dragging');
+
+      startX = e.clientX;
+      startY = e.clientY;
+      startTranslateX = translateX;
+      startTranslateY = translateY;
+   });
+
+   window.addEventListener('mousemove', function (e) {
+      if (!isDragging) return;
+
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      translateX = startTranslateX + dx;
+      translateY = startTranslateY + dy;
+
+      applyTransform();
+   });
+
+   window.addEventListener('mouseup', function () {
+      if (!isDragging) return;
+      isDragging = false;
+      lightboxImg.classList.remove('dragging');
+   });
+
+   // 📱 Soporte táctil básico
+   lightboxImg.addEventListener('touchstart', function (e) {
+      if (!isZoomed) return;
+      if (e.touches.length !== 1) return; // solo un dedo
+
+      isDragging = true;
+      lightboxImg.classList.add('dragging');
+
+      const touch = e.touches[0];
+      startX = touch.clientX;
+      startY = touch.clientY;
+      startTranslateX = translateX;
+      startTranslateY = translateY;
+   }, { passive: true });
+
+   lightboxImg.addEventListener('touchmove', function (e) {
+      if (!isDragging) return;
+      if (e.touches.length !== 1) return;
+
+      const touch = e.touches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+
+      translateX = startTranslateX + dx;
+      translateY = startTranslateY + dy;
+
+      applyTransform();
+   }, { passive: true });
+
+   lightboxImg.addEventListener('touchend', function () {
+      if (!isDragging) return;
+      isDragging = false;
+      lightboxImg.classList.remove('dragging');
+   });
+
+   // Cerrar con la X
+   closeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeLightbox();
+   });
+
+   // Cerrar clicando fuera de la imagen
+   lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) {
+         closeLightbox();
+      }
+   });
+
+   // Teclado: ESC (cerrar)
+   window.addEventListener('keydown', function (e) {
+      if (lightbox.classList.contains('show')) {
+         if (e.key === 'Escape') {
+            closeLightbox();
+         }
+      }
+   });
+
+});
+
+
+</script>
+
+
+   
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox">
+   <span id="closeLightbox" class="lightbox-close">&times;</span>
+   <img id="lightboxImg" class="lightbox-content">
+</div>
+
+</body>
+</html>
