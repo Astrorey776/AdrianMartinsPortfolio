@@ -1,164 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-   <!-- basic -->
-   <meta charset="utf-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <!-- mobile metas -->
-   <meta name="viewport" content="initial-scale=1, maximum-scale=1">
-   <!-- site metas -->
-   <title>CM Projects</title>
-   <meta name="keywords" content="">
-   <meta name="description" content="">
-   <meta name="author" content="">
-   <!-- bootstrap css -->
-   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-   <!-- style css -->
-   <link rel="stylesheet" type="text/css" href="css/style.css">
-   <!-- Responsive-->
-   <link rel="stylesheet" href="css/responsive.css">
-   <!-- fevicon -->
-   <link rel="icon" href="images/fevicon.png" type="image/gif" />
-   <!-- Scrollbar Custom CSS -->
-   <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
-   <!-- fonts -->
-   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-   <!-- font awesome css -->
-   <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
-
-   <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-
-
-   <style>
-       /* Estilos para el contenedor del video */
-       .video-container {
-           position: relative;
-           padding-bottom: 30.25%; /* Relación de aspecto 16:9 */
-           height: 0;
-           overflow: hidden;
-           margin: 0 auto;
-           max-width: 80%;
-           background: #000;
-           margin-bottom: 20px; /* Espacio debajo del video */
-       }
-       .model-row {
-    display: flex; /* Flexbox para alinear en fila */
-    flex-direction: row; /* Asegura que los elementos estén en fila */
-    justify-content: center; /* Centra los visores horizontalmente */
-    gap: 40px; /* Espacio entre los visores */
-    margin-top: 100px; /* Espaciado superior */
-    margin-bottom: 40px; /* Espaciado inferior */
-}
-       .video-container video {
-           position: absolute;
-           top: 0;
-           left: 0;
-           width: 100%;
-           height: 100%;
-       }
-       /* Estilos para la fila de imágenes */
-       .image-row {
-           display: flex;
-           flex-direction: row; /* Cambia a fila */
-           justify-content: center; /* Centra las imágenes horizontalmente */
-           gap: 40px; /* Espacio entre las imágenes */
-           margin-bottom: 80px; /* Espacio debajo de la fila de imágenes */
-           margin-top: 60px;
-       }
-       .image-row img {
-           width: auto; /* Ajusta automáticamente */
-           height: 400px; /* Ajusta a una altura uniforme */
-           max-width: 100%; /* Evita que sean más anchas que el contenedor */
-           border-radius: 10px; /* Esquinas redondeadas opcionales */
-           box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
-       }
-   </style>
-</head>
-<body>
-   <!-- header section start -->
-   <div class="header_section header_bg">
-      <div class="container">
-         <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="logo"><a href="index.html"><img src="images/logo.png"></a></div>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-               <ul class="navbar-nav ml-auto">
-                  <li class="nav-item">
-                     <a class="nav-link" href="index.html">Home</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link" href="about.html">About</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link" href="portfolio.html">Portfolio</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link" href="service.html">Service</a>
-                  </li>
-               
-                  <li class="nav-item">
-                     <a class="nav-link" href="contact.html">Contact Me</a>
-                  </li>
-               </ul>
-            </div>
-         </nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Streaming interfaces and 3D — Adrián Martín</title>
+    <meta
+      name="description"
+      content="Broadcast graphics, a live overlay and two interactive trophy models."
+    />
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="data:," />
+    <script src="js/gallery.js" defer></script>
+    <script src="js/models.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="name" href="index.html">Adrián Martín</a>
+      <nav aria-label="Main">
+        <a href="index.html#work" aria-current="location">Work</a><a href="about.html">About</a
+        ><a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="archive-head">
+        <a href="index.html#more">Back to More work</a>
+        <h1>Streaming interfaces & 3D</h1>
       </div>
-   </div>
-   <!-- header section end -->
-   <br>
-   <br><br><br><br>
-   <div class="col-sm-12">
-      <br>   
-      <h1 class="portfolio_taital">STREAM <span class="portfolio_taital_1">INTERFACE</span></h1>
-   </div>
-   </h2>
-   <br>
-   <br>
-   <br><br>
-   <br>
-   <!-- Contenedor del video local -->
-   <div class="video-container">
-      <video controls>
-          <source src="images/VideoVictor.mp4" type="video/mp4">
-          Tu navegador no soporta la reproducción de video.
-      </video>
-   </div>
-
-   <!-- Fila de imágenes -->
-   <div class="image-row">
-       <img src="images/Escena_Principal2.0.png" alt="Descripción de la imagen 1">
-       <img src="images/Pantalla espera.jpg" alt="Descripción de la imagen 2">
-   </div>
-
-   <div class="col-sm-12"> 
-      <h1 class="portfolio_taital">3D <span class="portfolio_taital_1">MODELS</span></h1>
-   </div>
-
-   <div class="model-row">
-      <model-viewer src="images/3D/Trofeo Xbuyer.glb" alt="Modelo 3D 1" auto-rotate camera-controls style="width: 400px; height: 300px;"></model-viewer>
-      <model-viewer src="images/3D/TrofeoCopaKinder.glb" alt="Modelo 3D 2" auto-rotate camera-controls style="width: 400px; height: 300px;"></model-viewer>
-   </div>
-
-
-   <!-- copyright section start -->
-   <div class="copyright_section">
-      <div class="container">
-         <p class="copyright_text">2024 All Rights Reserved. Design by Adrián Martín</p>
+      <section class="project grid" id="stream">
+        <div>
+          <h2>Designing around the camera</h2>
+          <p>
+            I designed a waiting screen and a live overlay. The presenter takes up most of the frame, with
+            chat in a separate column and the channel details around the edges.
+          </p>
+        </div>
+        <div class="visual">
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1280"
+            height="720"
+            poster="images/work/stream.webp"
+            aria-label="Streamer wearing a headset with the chat panel on the right"
+            src="images/VideoVictor.mp4"
+          >
+            <track kind="captions" src="images/work/stream.vtt" srclang="en" label="English" />
+            <a href="images/VideoVictor.mp4">Open video</a></video
+          ><a
+            class="zoom"
+            data-zoom
+            href="images/work/stream-start.webp"
+            aria-label="Enlarge image — Starting soon scene with a neon title"
+            ><img
+              src="images/work/stream-start.webp"
+              width="1700"
+              height="956"
+              alt="Starting soon scene with a neon title"
+              class="image"
+              loading="lazy" /></a
+          ><a
+            class="zoom"
+            data-zoom
+            href="images/work/overlay.webp"
+            aria-label="Enlarge image — Empty broadcast overlay with a separate chat area"
+            ><img
+              src="images/work/overlay.webp"
+              width="1700"
+              height="967"
+              alt="Empty broadcast overlay with a separate chat area"
+              class="image"
+              loading="lazy"
+          /></a>
+        </div>
+      </section>
+      <section class="project grid" id="xbuyer">
+        <div>
+          <h2>xBuyer trophy</h2>
+          <p><a href="images/3D/Trofeo%20Xbuyer.glb" download>Download the 3D model (GLB, 49 MB)</a></p>
+        </div>
+        <div class="visual">
+          <div class="model" data-src="images/3D/Trofeo%20Xbuyer.glb" data-title="xBuyer trophy">
+            <img
+              src="images/work/xbuyer.webp"
+              width="850"
+              height="650"
+              alt="xBuyer trophy trophy rendering"
+              class="image"
+              loading="lazy"
+            /><button hidden type="button">View in 3D</button>
+            <p role="status"></p>
+          </div>
+        </div>
+      </section>
+      <section class="project grid" id="kinder">
+        <div>
+          <h2>Copa Kinder trophy</h2>
+          <p><a href="images/3D/TrofeoCopaKinder.glb" download>Download the 3D model (GLB, 39 MB)</a></p>
+        </div>
+        <div class="visual">
+          <div class="model" data-src="images/3D/TrofeoCopaKinder.glb" data-title="Copa Kinder trophy">
+            <img
+              src="images/work/kinder.webp"
+              width="850"
+              height="650"
+              alt="Copa Kinder trophy trophy rendering"
+              class="image"
+              loading="lazy"
+            /><button hidden type="button">View in 3D</button>
+            <p role="status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>© Adrián Martín</span>
+      <div>
+        <a href="contact.html">Contact</a
+        ><a href="https://www.linkedin.com/in/adrián-martín-murillo-6b6288153/">LinkedIn</a>
       </div>
-   </div>
-   <!-- copyright section end -->
-
-   <!-- Javascript files-->
-   <script src="js/jquery.min.js"></script>
-   <script src="js/popper.min.js"></script>
-   <script src="js/bootstrap.bundle.min.js"></script>
-   <script src="js/jquery-3.0.0.min.js"></script>
-   <script src="js/plugin.js"></script>
-   <!-- sidebar -->
-   <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-   <script src="js/custom.js"></script>
-</body>
+    </footer>
+  </body>
 </html>

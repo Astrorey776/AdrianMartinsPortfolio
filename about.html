@@ -1,126 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-   <head>
-      <!-- basic -->
-      <meta charset="utf-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <!-- site metas -->
-      <title>About</title>
-      <meta name="keywords" content="">
-      <meta name="description" content="">
-      <meta name="author" content="">
-      <!-- bootstrap css -->
-      <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-      <!-- style css -->
-      <link rel="stylesheet" type="text/css" href="css/style.css">
-      <!-- Responsive-->
-      <link rel="stylesheet" href="css/responsive.css">
-      <!-- fevicon -->
-      <link rel="icon" href="images/fevicon.png" type="image/gif" />
-      <!-- Scrollbar Custom CSS -->
-      <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
-      <!-- fonts -->
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-      <!-- font awesome css -->
-      <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
-      <style>
-         .about-section {
-            padding: 60px 20px;
-            background-color: #f9f9f9;
-         }
-         .about-title {
-            font-size: 36px;
-            padding: 10px 20px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            margin-top: 20px;
-            color: #333;
-         }
-         .about-text {
-            font-size: 18px;
-            line-height: 1.6;
-            color: #555;
-         }
-         .about-image {
-            max-width: 80%;
-            border-radius: 10px;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-         }
-      </style>
-   </head>
-   <body>
-      <!-- header section start -->
-      <div class="header_section header_bg">
-        <div class="container">
-           <nav class="navbar navbar-expand-lg navbar-light bg-light">
-              <div class="logo"><a href="index.html"><img src="images/logo.png"></a></div>
-              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-              </button>
-              <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                       <a class="nav-link" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                       <a class="nav-link" href="about.html">About</a>
-                    </li>
-                    <li class="nav-item">
-                       <a class="nav-link" href="portfolio.html">Portfolio</a>
-                    </li>
-                    <li class="nav-item">
-                       <a class="nav-link" href="service.html">Service</a>
-                    </li>
-                 
-                    <li class="nav-item">
-                       <a class="nav-link" href="contact.html">Contact Me</a>
-                    </li>
-                 </ul>
-              </div>
-           </nav>
-        </div>
-     </div>
-     <!-- header section end -->
-      
-      <!-- About section start -->
-      <div class="about-section">
-         <div class="container">
-            <div class="row">
-               <div class="col-md-6"><br><br><br><br><br>
-                  <img src="images/Salida.jpg" alt="About Me" class="about-image">
-               </div>
-               <div class="col-md-6">
-                  <h1 class="about-title">About Me</h1>
-                  <p class="about-text">Hi, I'm Adrian Martin, a passionate UI/UX Designer with a knack for creating user-centric designs that are not only visually appealing, but also highly functional. With a few years of experience working on various projects, I have been honing my skills in design, development and collaboration to deliver exceptional results.</p>
-                  <p class="about-text">I specialise in crafting engaging user interfaces, building interactive prototypes, and working closely with clients to achieve their goals with their projects. My portfolio showcases a variety of projects that highlight my dedication to design excellence, innovation and commitment to each project I work on.</p>
-                  <p class="about-text">When I'm not designing, I enjoy spending my free time swimming and teaching junior swimmers to perfect their swimming technique in the pool, my greatest hobby. I also spend some free time exploring new technologies, staying active and continuously learning to improve my craft.</p>
-                  <p class="about-text">Do you think we could make a good team? </p>
-                  <div class="send_bt"><a href="contact.html">Contact me now!</a></div>
-                </div>
-            </div>
-         </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Adrián Martín</title>
+    <meta
+      name="description"
+      content="How I moved from video game design and development to interaction design and product work in Barcelona."
+    />
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="name" href="index.html">Adrián Martín</a>
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a><a href="about.html" aria-current="page">About</a
+        ><a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="about grid">
+        <article>
+          <h1>About me</h1>
+          <p class="standfirst">I’m Adrián, a product designer and swimming coach in Barcelona.</p>
+          <p>
+            I started in video game design and development. Building levels taught me to watch where players
+            hesitate, what they try next and how a small change in feedback can help them find their way.
+          </p>
+          <p>
+            As a swimmer and coach, I’ve been on both sides of the same question. Where do I find the latest
+            schedule? I designed and built the <a href="cornella.html">CN Cornellà app</a> for the people I
+            see at the pool each week.
+          </p>
+          <p>
+            I’m currently studying for a master’s in Interaction Design and User Experience at the Universitat
+            Oberta de Catalunya (UOC). I also <a href="Edits.html">edit photos and video</a> and create
+            <a href="CMProjects.html">visual material for the club</a>.
+          </p>
+          <!-- CV: add the updated English PDF link here. -->
+          <p class="links">
+            <a href="contact.html">Contact me</a
+            ><a href="https://www.linkedin.com/in/adrián-martín-murillo-6b6288153/">LinkedIn</a
+            ><a href="https://github.com/Astrorey776">GitHub</a>
+          </p>
+        </article>
+        <img
+          src="images/work/swimming.webp"
+          width="1280"
+          height="1353"
+          alt="Adrián climbing out of the pool in a green swimming cap"
+          class="image"
+          fetchpriority="high"
+        />
       </div>
-      <!-- About section end -->
-      
-      
-
-      <!-- copyright section start -->
-      <div class="copyright_section">
-         <div class="container">
-            <p class="copyright_text">2024 All Rights Reserved. Design by Adrián Martín</p>
-         </div>
-      </div>
-      <!-- copyright section end -->
-
-      <!-- Javascript files -->
-      <script src="js/jquery.min.js"></script>
-      <script src="js/popper.min.js"></script>
-      <script src="js/bootstrap.bundle.min.js"></script>
-      <script src="js/jquery-3.0.0.min.js"></script>
-      <script src="js/plugin.js"></script>
-      <!-- sidebar -->
-      <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-      <script src="js/custom.js"></script>
-   </body>
+    </main>
+  </body>
 </html>

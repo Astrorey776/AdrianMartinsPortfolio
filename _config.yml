@@ -1,0 +1,12 @@
+# Source files stay in the repository. Jekyll should serve the curated web exports.
+exclude:
+  - README.md
+  - scripts
+  - previews
+  - docs
+  - "images/*.psd"
+  - "images/*.png"
+  - "images/*.jpg"
+  - "images/CV Adrián MartínEspañol.pdf"
+  - "images/CV Adrián MartínInglés.pdf"
+  - "images/TFG.pdf"

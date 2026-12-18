@@ -1,273 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-   <!-- basic -->
-   <meta charset="utf-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <!-- mobile metas -->
-   <meta name="viewport" content="initial-scale=1, maximum-scale=1">
-   <!-- site metas -->
-   <title>UX Screen</title>
-   <meta name="keywords" content="">
-   <meta name="description" content="">
-   <meta name="author" content="">
-   <!-- bootstrap css -->
-   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-   <!-- style css -->
-   <link rel="stylesheet" type="text/css" href="css/style.css">
-   <!-- Responsive-->
-   <link rel="stylesheet" href="css/responsive.css">
-   <!-- fevicon -->
-   <link rel="icon" href="images/fevicon.png" type="image/gif" />
-   <!-- Scrollbar Custom CSS -->
-   <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
-   <!-- fonts -->
-   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-   <!-- font awesome css -->
-   <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
-   <style>
-      .cncapp-container {
-         display: flex;
-         align-items: flex-start;
-         justify-content: space-between;
-         padding: 20px;
-      }
-      .cncapp-title {
-         color: #f8ca29;
-         font-size: 40px;
-         font-weight: bold;
-         margin-top: 55px;
-         margin-bottom: 0px;
-         text-align: center;
-      }
-      .cncapp-byline {
-         font-size: 14px;
-         color: #666;
-         margin-top: 0;
-         margin-bottom: 20px;
-         text-align: center;
-      }
-      .cncapp-image {
-         width: 40%;
-      }
-      .cncapp-image img {
-         width: 100%;
-         height: auto;
-      }
-      .cncapp-text {
-         width: 55%;
-         padding-left: 20px;
-      }
-      .cncapp-extra-text {
-         text-align: center;
-         font-size: 20px;
-         font-weight: bold;
-         margin-bottom: 10px;
-      }
-      .technical-data-text {
-         margin-top: 15px;
-         margin-bottom: 15px;
-      }
-      .software-images {
-         display: flex;
-         justify-content: center;
-         text-align: center;
-         gap: 10px;
-         margin-top: 0px;
-      }
-      .software-images img {
-         width: 70px;
-         height: auto;
-         transition: transform 0.3s;
-      }
-      .software-images img:hover {
-         transform: scale(1.1);
-      }
-      .button-row {
-         display: flex;
-         justify-content: center;
-         gap: 15px;
-         margin-top: 20px;
-      }
-      .button-row button {
-         background-color: #FF9008;
-         color: white;
-         border: none;
-         padding: 10px 20px;
-         font-size: 16px;
-         font-weight: bold;
-         border-radius: 5px;
-         cursor: pointer;
-         transition: background-color 0.3s;
-      }
-      .button-row button:hover {
-         background-color: #FF5F00;
-      }
-
-   </style>
-</head>
-<body>
-   <!-- header section start -->
-   <div class="header_section header_bg">
-      <div class="container">
-         <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="logo"><a href="index.html"><img src="images/logo.png"></a></div>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-               <ul class="navbar-nav ml-auto">
-                  <li class="nav-item">
-                     <a class="nav-link" href="index.html">Home</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link" href="about.html">About</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link" href="portfolio.html">Portfolio</a>
-                  </li>
-                  <li class="nav-item">
-                     <a class="nav-link" href="service.html">Service</a>
-                  </li>
-               
-                  <li class="nav-item">
-                     <a class="nav-link" href="contact.html">Contact Me</a>
-                  </li>
-               </ul>
-            </div>
-         </nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Team games — Adrián Martín</title>
+    <meta
+      name="description"
+      content="My contributions to three game projects, from interface implementation and testing to level design and VR mechanics."
+    />
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="data:," />
+    <script src="js/gallery.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="name" href="index.html">Adrián Martín</a>
+      <nav aria-label="Main">
+        <a href="index.html#work" aria-current="location">Work</a><a href="about.html">About</a
+        ><a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="archive-head">
+        <a href="index.html#more">Back to More work</a>
+        <h1>Team games</h1>
       </div>
-   </div>
-   <!-- header section end -->
-
-   <!-- UX content section start -->
-   <div class="ux_content_section layout_padding">
-      <div class="container">
-         <br>
-         <br>
-         <h1 class="portfolio_taital">GUARDIANS OF THE GALAXY: <span class="portfolio_taital_1">THE BET</span></h1>
-         <!-- Contenedor con imagen a la izquierda y texto a la derecha -->
-         <div class="cncapp-container">
-            <div class="cncapp-image">
-               <img src="images/LogoJuego.png" alt="CNCApp Screen 1">
-               <p class="cncapp-byline">By Red Forest Studios | February, 2023 - June 2023</p>
-            </div>
-            <div class="cncapp-text">
-               <p class="cncapp-extra-text">An amazing top-down shooter based on The Guardians of the Galaxy!</p>
-               <p>
-                  Top-Down Action Shooting game set in the Marvel Universe. Play through completely different worlds with the Guardians of the Galaxy squad and battle against those who threaten the universe with unique weapons. Unlock different types of skills while progressing in the story and create all kinds of weapons to fight the evil.
-               </p>
-               <p class="technical-data-text"><strong>My work:</strong><br> · UI assembly<br> · QA Testing<br>
-                  · Community Manager<br>
-                  · Asset creation<br>
-                  · Trailer creation<br> </p>
-               <p class="technical-data-text"><strong>Software used:</strong> </p>
-
-               <!-- Aquí está la fila de imágenes -->
-               <div class="software-images">
-                  <img src="images/Photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop">
-                  <img src="images/Visual.png" alt="Visual Studio" title="Visual Studio">
-                  <img src="images/Drive.png" alt="Google Drive" title="Google Drive">
-               </div>
-               <div class="button-row">
-                  <button id="seeMoreBtn" onclick="window.open('https://projectwastelanders.github.io/ProjectWastelanders/index.html', '_blank')">See More</button>
-                  <button id="trailerBtn" onclick="window.open('https://www.youtube.com/watch?v=vrAAI4zPIIY&ab_channel=RedForestStudios', '_blank')">Trailer</button>
-               </div>
-            </div>
-         </div>
-         <br>
-         <br>
-         <div class="container">
-            <br>
-            <br>
-            <h1 class="portfolio_taital">IMPERIAL <span class="portfolio_taital_1">FALL</span></h1>
-            <!-- Contenedor con imagen a la izquierda y texto a la derecha -->
-            <div class="cncapp-container">
-               <div class="cncapp-image">
-                  <img src="images/Imperial Fall.png" alt="CNCApp Screen 1">
-                  <p class="cncapp-byline">By Nautilus Studios | February, 2022 - June 2022</p>
-               </div>
-               <div class="cncapp-text">
-                  <p class="cncapp-extra-text">Turn-based combat, skill trees, puzzles, and revenge!</p>
-                  <p>
-                     Medieval videogame RPG with Turn-Based-Combat and skills tree, set in the witch hunt period. Enjoy this open world and solve multiple puzzles to revenge the 4 main characters of this epic story.
-                  </p>
-                  <p class="technical-data-text"><strong>My work:</strong><br> · Map design<br>
-                     · Asset creation and design<br>
-                     · Level design<br> </p>
-                  <p class="technical-data-text"><strong>Software used:</strong> </p>
-   
-                  <!-- Aquí está la fila de imágenes -->
-                  <div class="software-images">
-                     <img src="images/Photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop">
-                     <img src="images/Visual.png" alt="Visual Studio" title="Visual Studio">
-                     <img src="images/Drive.png" alt="Google Drive" title="Google Drive">
-                  </div>
-                  <div class="button-row">
-                     <button id="seeMoreBtn" onclick="window.open('https://vozes.github.io/NautilusStudios-ProjectII_RPG/', '_blank')">See More</button>
-                     <button id="trailerBtn" onclick="window.open('https://www.youtube.com/watch?v=ZcurcKaMgCU&ab_channel=Zapper163', '_blank')">Trailer</button>
-                  </div>
-               </div>
-            </div>
-            <br>
-            <br>
-         </div>
-         <div class="container">
-            <br>
-            <br>
-            <h1 class="portfolio_taital">VR TOWER <span class="portfolio_taital_1">DEFENSE</span></h1>
-            <!-- Contenedor con imagen a la izquierda y texto a la derecha -->
-            <div class="cncapp-container">
-               <div class="cncapp-image">
-                  <img src="images/VR Defense.jpg" alt="CNCApp Screen 1">
-                  <p class="cncapp-byline">By Nautilus Studios | February, 2023 - June 2023</p>
-               </div>
-               <div class="cncapp-text">
-                  <p class="cncapp-extra-text">Build, strategize, and join combat with manual attacks.</p>
-                  <p>
-                     Tower Defense with two phases: construction and combat. In the construction phase, the player is going to be in lookout mode in a tower where he will be able to see the whole playing field to build towers. In the combat phase, the player will have two options: to watch how his strategy is progressing from the watchtower or to teleport to one of the towers built on the map and throw bombs or shoot a crossbow manually.
-                  </p>
-                  <p class="technical-data-text"><strong>My work:</strong><br> · Firing mechanics<br>
-                     · Defence turrets<br>
-                     · Assets<br> </p>
-                  <p class="technical-data-text"><strong>Software used:</strong> </p>
-   
-                  <!-- Aquí está la fila de imágenes -->
-                  <div class="software-images">
-                     <img src="images/Photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop">
-                     <img src="images/Visual.png" alt="Visual Studio" title="Visual Studio">
-                     <img src="images/Drive.png" alt="Google Drive" title="Google Drive">
-                  </div>
-                  <div class="button-row">
-                     <button id="seeMoreBtn" onclick="window.open('https://vozes.github.io/NautilusStudios-ProjectII_RPG/', '_blank')">See More</button>
-                     <button id="trailerBtn" onclick="window.open('https://www.youtube.com/watch?v=ZcurcKaMgCU&ab_channel=Zapper163', '_blank')">Trailer</button>
-                  </div>
-               </div>
-            </div>
-            <br>
-            <br>
-         </div>
+      <section class="project grid" id="guardians">
+        <div>
+          <h2>Guardians of the Galaxy: The Bet</h2>
+          <p class="role">Red Forest Studios</p>
+          <p>
+            For this top-down shooter, I assembled the UI, created assets and tested the game. I also managed
+            the community and edited the trailer.
+          </p>
+          <p class="links">
+            <a href="https://projectwastelanders.github.io/ProjectWastelanders/index.html">Project website</a
+            ><a href="https://www.youtube.com/watch?v=vrAAI4zPIIY">Watch trailer</a>
+          </p>
+        </div>
+        <div class="visual">
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/guardians.webp"
+            aria-label="Enlarge image — Guardians of the Galaxy: The Bet artwork"
+            ><img
+              src="images/work/guardians.webp"
+              width="820"
+              height="820"
+              alt="Guardians of the Galaxy: The Bet artwork"
+              class="image"
+              fetchpriority="high"
+          /></a>
+        </div>
+      </section>
+      <section class="project grid" id="imperial">
+        <div>
+          <h2>Imperial Fall</h2>
+          <p class="role">Nautilus Studios</p>
+          <p>
+            I designed maps and levels for a medieval role-playing game with turn-based combat. I also created
+            assets for the environments.
+          </p>
+          <p class="links">
+            <a href="https://vozes.github.io/NautilusStudios-ProjectII_RPG/">Project website</a
+            ><a href="https://www.youtube.com/watch?v=ZcurcKaMgCU">Watch trailer</a>
+          </p>
+        </div>
+        <div class="visual">
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/imperial.webp"
+            aria-label="Enlarge image — Imperial Fall artwork"
+            ><img
+              src="images/work/imperial.webp"
+              width="600"
+              height="300"
+              alt="Imperial Fall artwork"
+              class="image"
+              loading="lazy"
+          /></a>
+        </div>
+      </section>
+      <section class="project grid" id="vr">
+        <div>
+          <h2>VR Tower Defense</h2>
+          <p class="role">Nautilus Studios</p>
+          <p>
+            Players can survey the map from a watchtower or teleport into a turret to take a shot. I worked on
+            the firing mechanics, defence turrets and assets.
+          </p>
+        </div>
+        <div class="visual">
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/vr.webp"
+            aria-label="Enlarge image — VR Tower Defense gameplay with a tower overlooking the path"
+            ><img
+              src="images/work/vr.webp"
+              width="1480"
+              height="667"
+              alt="VR Tower Defense gameplay with a tower overlooking the path"
+              class="image"
+              loading="lazy"
+          /></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>© Adrián Martín</span>
+      <div>
+        <a href="contact.html">Contact</a
+        ><a href="https://www.linkedin.com/in/adrián-martín-murillo-6b6288153/">LinkedIn</a>
       </div>
-   </div>
-   <!-- UX content section end -->
-
-   <!-- copyright section start -->
-   <div class="copyright_section">
-      <div class="container">
-         <p class="copyright_text">2024 All Rights Reserved. Design by Adrián Martín</p>
-      </div>
-   </div>
-   <!-- copyright section end -->
-
-   <!-- Javascript files-->
-   <script src="js/jquery.min.js"></script>
-   <script src="js/popper.min.js"></script>
-   <script src="js/bootstrap.bundle.min.js"></script>
-   <script src="js/jquery-3.0.0.min.js"></script>
-   <script src="js/plugin.js"></script>
-   <!-- sidebar -->
-   <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-   <script src="js/custom.js"></script>
-</body>
+    </footer>
+  </body>
 </html>
