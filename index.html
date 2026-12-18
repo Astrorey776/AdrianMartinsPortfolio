@@ -6,7 +6,7 @@
     <title>Adrián Martín — Product Designer · UX/UI & Interaction Design</title>
     <meta
       name="description"
-      content="Product designer and swimming coach in Barcelona. Explore my work on CN Cornellà, Vitto and more."
+      content="I design and build mobile apps in Barcelona. Explore my product design and interaction work on CN Cornellà and Vitto."
     />
     <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
@@ -22,20 +22,19 @@
       </nav>
     </header>
     <main id="main">
-      <div class="intro">
+      <div class="intro grid">
         <h1>Product Designer</h1>
         <p>
-          I coach swimmers in Barcelona. I also designed and built the app my club uses to share schedules and
-          results.
+          I design and build mobile apps in Barcelona. My latest project started at the pool where I coach.
         </p>
       </div>
       <section id="work" aria-label="Featured work">
-        <a class="feature grid" href="cornella.html">
+        <article class="feature grid">
           <div class="copy">
-            <h2>CN Cornellà</h2>
-            <p>How I reorganised competitions, results and documents in version 2.0.</p>
-            <span class="action"
-              >View case study
+            <h2 id="club-title">CN Cornellà</h2>
+            <p>How I helped swimmers and families find club documents without searching through WhatsApp.</p>
+            <a class="action" href="cornella.html" id="club-action" aria-labelledby="club-title club-action">
+              View case study
               <svg
                 class="arrow"
                 width="21"
@@ -46,10 +45,11 @@
                 stroke-width="1.7"
                 aria-hidden="true"
               >
-                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-            ></span>
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </a>
           </div>
-          <div class="stage pool">
+          <div class="stage pool" aria-hidden="true">
             <img
               src="images/work/pool.webp"
               width="1020"
@@ -61,27 +61,25 @@
               src="images/work/masters.webp"
               width="680"
               height="1430"
-              alt="Masters team menu with the calendar above competition documents and results"
+              alt=""
               class="phone"
               fetchpriority="high"
             /><img
               src="images/work/events.webp"
               width="680"
               height="1423"
-              alt="Two races on 8 November in the club calendar"
+              alt=""
               class="phone"
               fetchpriority="high"
-            /></div
-        ></a>
-        <a class="feature grid" href="vitto.html">
+            />
+          </div>
+        </article>
+        <article class="feature grid">
           <div class="copy">
-            <h2>Vitto</h2>
-            <p>
-              For my final degree project, I designed a prototype that turns everyday habits into games for
-              children aged 7–10.
-            </p>
-            <span class="action"
-              >View case study
+            <h2 id="vitto-title">Vitto</h2>
+            <p>Designing a game that helps children aged 7–10 explore everyday food choices.</p>
+            <a class="action" href="vitto.html" id="vitto-action" aria-labelledby="vitto-title vitto-action">
+              View case study
               <svg
                 class="arrow"
                 width="21"
@@ -92,33 +90,35 @@
                 stroke-width="1.7"
                 aria-hidden="true"
               >
-                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-            ></span>
+                <path d="M4 12h16m-7-7 7 7-7 7" />
+              </svg>
+            </a>
           </div>
-          <div class="stage vitto">
+          <div class="stage vitto" aria-hidden="true">
             <img
               src="images/work/play.webp"
               width="433"
               height="938"
-              alt="Three illustrated mini-games"
+              alt=""
               class="screen"
               loading="lazy"
             /><img
               src="images/work/tibby.webp"
               width="435"
               height="946"
-              alt="Tibby, a shark in goggles, on the home screen"
+              alt=""
               class="screen"
               loading="lazy"
             /><img
               src="images/work/fruit.webp"
               width="435"
               height="947"
-              alt="Falling food in Frutamanía"
+              alt=""
               class="screen"
               loading="lazy"
-            /></div
-        ></a>
+            />
+          </div>
+        </article>
       </section>
       <section id="more">
         <h2>More work</h2>

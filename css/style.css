@@ -191,9 +191,6 @@ footer div,
 }
 
 /* Home */
-.intro {
-  padding-block: clamp(3.5rem, 4.5vw, 4rem) clamp(4rem, 5vw, 4.5rem);
-}
 .intro p,
 .standfirst {
   font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem);
@@ -203,19 +200,30 @@ footer div,
 }
 .intro p {
   max-width: 28em;
-  margin-top: 1.5rem;
   text-wrap: balance;
+}
+@media (min-width: 62rem) {
+  .intro {
+    padding-block: clamp(3rem, 8vh, 5rem) clamp(4rem, 10vh, 6.5rem);
+  }
+  .intro h1 {
+    grid-column: span 7;
+  }
+  .intro p {
+    grid-column: span 5;
+    max-width: 18em;
+  }
 }
 #work {
   scroll-margin-top: 2rem;
 }
-.feature,
 .archive a {
   color: var(--text);
   text-decoration: none;
 }
 .feature {
-  padding-bottom: var(--space);
+  position: relative;
+  margin-bottom: var(--space);
 }
 .feature + .feature {
   border-top: 1px solid var(--divider);
@@ -244,6 +252,16 @@ footer div,
 }
 .feature:hover .action {
   color: var(--accent-hover);
+}
+/* The title and description are separate reading stops. The link still covers the full row. */
+.action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.feature + .feature .action::after {
+  top: var(--space);
 }
 .stage {
   position: relative;
@@ -341,10 +359,12 @@ footer {
 }
 
 /* Cases and archive */
-.lead,
-.about,
 .contact {
   padding-block: var(--space);
+}
+.about,
+.lead {
+  padding-block: clamp(2.5rem, 4vw, 4rem);
 }
 .lead > div:first-child,
 .project > div:first-child,
@@ -388,18 +408,43 @@ footer {
   line-height: 1.14;
   letter-spacing: -0.043em;
 }
+.decision {
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+.lead + .decision {
+  align-items: start;
+}
+.findings {
+  margin-top: 1.25rem;
+  align-items: start;
+}
+.findings p {
+  grid-column: span 6;
+  margin: 0;
+  max-width: 48ch;
+}
 .sequence {
   display: flex;
   justify-content: center;
   gap: 8%;
 }
 .sequence figure {
+  display: flex;
+  flex-direction: column;
   width: 36%;
   max-width: 15rem;
 }
 figcaption {
   line-height: 1.45;
   margin-top: 1rem;
+}
+figcaption:first-child {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-weight: 500;
+}
+figcaption:first-child + .zoom {
+  margin-top: auto;
 }
 .zoom {
   display: block;
@@ -410,6 +455,14 @@ figcaption {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
+}
+.plates + .links {
+  margin-top: 1.5rem;
+}
+@media (min-width: 62rem) {
+  .sketches .plates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .plates .zoom {
   background: var(--surface);
@@ -489,8 +542,21 @@ figcaption {
   grid-column: 8 / -1;
   border-radius: 1rem;
 }
+.about .standfirst {
+  text-wrap: balance;
+}
 .about .links {
   margin-top: 2rem;
+  gap: 1rem clamp(1.25rem, 2vw, 2rem);
+}
+.about .links a {
+  white-space: nowrap;
+}
+@media (max-width: 29rem), (min-width: 50rem) and (max-width: 66rem) {
+  .about .links {
+    display: grid;
+    grid-template-columns: max-content max-content;
+  }
 }
 
 /* Contact */
@@ -611,6 +677,14 @@ dialog .canvas {
   cursor: zoom-out;
 }
 @media (max-width: 62rem) {
+  .intro.grid {
+    display: block;
+    padding-block: 3.5rem 4rem;
+  }
+  .intro p {
+    margin-top: 1.25rem;
+    max-width: 28em;
+  }
   body {
     width: 91%;
   }
@@ -680,14 +754,16 @@ dialog .canvas {
   .grid > * {
     width: 100%;
   }
+  .findings {
+    gap: 1.25rem;
+  }
+  .findings p {
+    max-width: 65ch;
+  }
   .feature:nth-child(even) .copy {
     padding: 0;
   }
-  .intro {
-    padding-block: 3.5rem 4rem;
-  }
   .intro p {
-    margin-top: 1.25rem;
     text-wrap: pretty;
   }
   .copy p,
@@ -747,9 +823,9 @@ dialog .canvas {
   }
   .about img {
     order: -1;
-    max-height: 22rem;
+    max-height: clamp(22rem, 65vw, 28rem);
     object-fit: cover;
-    object-position: center 25%;
+    object-position: center top;
   }
   .about {
     padding-top: 1.5rem;
@@ -763,6 +839,12 @@ dialog .canvas {
   }
 }
 @media (max-width: 32rem) {
+  .intro.grid {
+    padding-block: clamp(2rem, 5vh, 3rem) clamp(2.5rem, 6vh, 3.5rem);
+  }
+  .intro p {
+    text-wrap: balance;
+  }
   header {
     font-size: 0.9375rem;
     letter-spacing: -0.025em;

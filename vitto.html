@@ -6,7 +6,7 @@
     <title>Vitto — Adrián Martín</title>
     <meta
       name="description"
-      content="For my final degree project, I designed a prototype that turns everyday habits into games for children aged 7–10."
+      content="How I designed and tested a game that helps children aged 7–10 explore everyday food choices."
     />
     <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
@@ -27,11 +27,12 @@
         <div>
           <h1>Vitto</h1>
           <p>
-            How do you explain an everyday food choice to a seven-year-old through play? For my final degree
-            project, I made an interactive prototype for children aged 7–10.
+            For my final degree project, I designed a game about food choices for children aged 7–10.
+            In testing, both children took longer to log a meal than to open a mini-game.
           </p>
           <p class="role">
-            I researched the routines, sketched the flows, built the Figma prototype and ran usability tests.
+            I developed the personas, sketched the screens and tested an interactive Figma prototype with
+            two children and two parents.
           </p>
         </div>
         <div class="stage vitto">
@@ -67,8 +68,8 @@
             introduce one idea at a time.
           </p>
           <p>
-            On the second screen, I showed the same illustrations children would see when choosing a game.
-            That gave them something to recognise even if they skipped the instructions.
+            The games move from a triangle in the introduction to a list in the menu. I kept the same
+            illustrations and orange labels so children could recognise each game in its new position.
           </p>
         </div>
         <div class="sequence">
@@ -93,16 +94,16 @@
               class="zoom"
               data-zoom
               href="images/work/intro.webp"
-              aria-label="Enlarge image — Tibby points to Trivia, Mercadín and Frutamanía"
+              aria-label="Enlarge image — Trivia, Mercadín and Frutamanía appear above Tibby"
               ><img
                 src="images/work/intro.webp"
                 width="432"
                 height="943"
-                alt="Tibby points to Trivia, Mercadín and Frutamanía"
+                alt="Trivia, Mercadín and Frutamanía appear above Tibby"
                 class="screen"
                 loading="lazy"
             /></a>
-            <figcaption>Three illustrations preview the games.</figcaption>
+            <figcaption>Frutamanía sits below the other two games.</figcaption>
           </figure>
         </div>
       </section>
@@ -110,12 +111,12 @@
         <div>
           <h2>One rule before the food falls</h2>
           <p>
-            Frutamanía asks players to sort food as it falls. I wanted the child to know what to look for
-            before anything started moving.
+            In Frutamanía, players sort food as it falls. I wanted children to understand the task
+            before they had to react.
           </p>
           <p>
-            I gave each game a picture and a name, then put the rule on a separate layer. The player can read
-            it at their own pace or close the hint if they’ve played before.
+            I put Tibby’s instructions on a separate screen. Children can read at their own pace, then
+            tap the arrow to continue. Returning players can close the hint with the cross.
           </p>
         </div>
         <div class="sequence">
@@ -140,16 +141,16 @@
               class="zoom"
               data-zoom
               href="images/work/rules.webp"
-              aria-label="Enlarge image — Tibby explains how to catch or discard food"
+              aria-label="Enlarge image — Tibby introduces falling food and prompts the player to choose a mode"
               ><img
                 src="images/work/rules.webp"
                 width="432"
                 height="938"
-                alt="Tibby explains how to catch or discard food"
+                alt="Tibby introduces falling food and prompts the player to choose a mode"
                 class="screen"
                 loading="lazy"
             /></a>
-            <figcaption>Read the rule, then choose a mode.</figcaption>
+            <figcaption>Tibby introduces the challenge before the player chooses a mode.</figcaption>
           </figure>
         </div>
       </section>
@@ -162,8 +163,8 @@
             food.
           </p>
           <p>
-            I saved the reward for the end of the round. The score stays the same as the screen changes,
-            giving the player a reference point before they decide whether to try again.
+            At the end of a round, I bring the score into the centre of the screen and show the reward
+            underneath. The player can then finish or start again.
           </p>
         </div>
         <div class="sequence">
@@ -197,74 +198,26 @@
                 class="screen"
                 loading="lazy"
             /></a>
-            <figcaption>The score carries over. Finish or play again.</figcaption>
+            <figcaption>The final screen shows a new record and a reward of 200 PX.</figcaption>
           </figure>
         </div>
       </section>
       <section class="gallery">
-        <h2>From sketches to testing</h2>
+        <h2>What I’d test next in the food diary</h2>
+        <div class="findings grid">
+          <p>
+            In the two in-person sessions, the children took an average of 2 minutes 21 seconds to add
+            a meal to their diary and 1 minute 24 seconds to open a mini-game. I timed the parents separately
+            as they reviewed a meal that had already been added.
+          </p>
+          <p>
+            The timings tell me where to look, but they don’t explain what slowed the children down.
+            I’d have Tibby point out where to tap to add the first meal.
+            I haven’t tested that prompt yet.
+          </p>
+        </div>
         <div class="plates">
           <a
-            class="zoom"
-            data-zoom
-            href="images/work/sketches.webp"
-            aria-label="Enlarge image — Pencil sketches of the early flows"
-            ><img
-              src="images/work/sketches-small.webp"
-              width="700"
-              height="374"
-              alt="Pencil sketches of the early flows"
-              class="image"
-              loading="lazy" /></a
-          ><a
-            class="zoom"
-            data-zoom
-            href="images/work/start.webp"
-            aria-label="Enlarge image — Introduction, registration and parental controls"
-            ><img
-              src="images/work/start-small.webp"
-              width="700"
-              height="630"
-              alt="Introduction, registration and parental controls"
-              class="image"
-              loading="lazy" /></a
-          ><a
-            class="zoom"
-            data-zoom
-            href="images/work/games.webp"
-            aria-label="Enlarge image — Navigation and mini-game states"
-            ><img
-              src="images/work/games-small.webp"
-              width="700"
-              height="551"
-              alt="Navigation and mini-game states"
-              class="image"
-              loading="lazy" /></a
-          ><a
-            class="zoom"
-            data-zoom
-            href="images/work/tips.webp"
-            aria-label="Enlarge image — Tibby’s contextual hints"
-            ><img
-              src="images/work/tips-small.webp"
-              width="526"
-              height="640"
-              alt="Tibby’s contextual hints"
-              class="image"
-              loading="lazy" /></a
-          ><a
-            class="zoom"
-            data-zoom
-            href="images/work/settings.webp"
-            aria-label="Enlarge image — Account and accessibility settings"
-            ><img
-              src="images/work/settings-small.webp"
-              width="426"
-              height="640"
-              alt="Account and accessibility settings"
-              class="image"
-              loading="lazy" /></a
-          ><a
             class="zoom"
             data-zoom
             href="images/work/scan.webp"
@@ -275,19 +228,8 @@
               height="295"
               alt="Food scanning and diary flow"
               class="image"
-              loading="lazy" /></a
-          ><a
-            class="zoom"
-            data-zoom
-            href="images/work/monitoring.webp"
-            aria-label="Enlarge image — Professional dashboard"
-            ><img
-              src="images/work/monitoring-small.webp"
-              alt="Meal, activity and progress views for professionals"
-              width="680"
-              height="465"
-              loading="lazy" /></a
-          ><a
+              loading="lazy" /></a>
+          <a
             class="zoom"
             data-zoom
             href="images/work/forms.webp"
@@ -301,22 +243,85 @@
               loading="lazy"
           /></a>
         </div>
-      </section>
-      <section class="ending">
-        <h2>Where the children needed more help</h2>
-        <p>
-          Alongside surveys with families and professionals, I ran in-person tests with two children and two
-          parents. Both children took longer to log a meal than to open a game. Logging took about 2 minutes
-          21 seconds on average, compared with 1 minute 24 seconds to open a game.
-        </p>
-        <p>
-          My next test would be to have Tibby guide the first diary entry. I haven’t tested that change. These
-          sessions helped me spot a navigation problem, but they can’t tell me whether playing changes a
-          child’s habits.
-        </p>
         <p class="links">
           <a href="images/work/vitto-thesis.pdf">Read selected chapters (Spanish PDF, 18 MB)</a>
         </p>
+      </section>
+      <section class="gallery sketches">
+        <h2>Sketches and prototype screens</h2>
+        <div class="plates">
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/sketches.webp"
+            aria-label="Enlarge image — Pencil sketches of the early flows"
+            ><img
+              src="images/work/sketches-small.webp"
+              width="700"
+              height="374"
+              alt="Pencil sketches of the early flows"
+              class="image"
+              loading="lazy" /></a>
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/start.webp"
+            aria-label="Enlarge image — Introduction, registration and parental controls"
+            ><img
+              src="images/work/start-small.webp"
+              width="700"
+              height="630"
+              alt="Introduction, registration and parental controls"
+              class="image"
+              loading="lazy" /></a>
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/games.webp"
+            aria-label="Enlarge image — Navigation and mini-game states"
+            ><img
+              src="images/work/games-small.webp"
+              width="700"
+              height="551"
+              alt="Navigation and mini-game states"
+              class="image"
+              loading="lazy" /></a>
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/tips.webp"
+            aria-label="Enlarge image — Tibby’s contextual hints"
+            ><img
+              src="images/work/tips-small.webp"
+              width="526"
+              height="640"
+              alt="Tibby’s contextual hints"
+              class="image"
+              loading="lazy" /></a>
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/settings.webp"
+            aria-label="Enlarge image — Account and accessibility settings"
+            ><img
+              src="images/work/settings-small.webp"
+              width="426"
+              height="640"
+              alt="Account and accessibility settings"
+              class="image"
+              loading="lazy" /></a>
+          <a
+            class="zoom"
+            data-zoom
+            href="images/work/monitoring.webp"
+            aria-label="Enlarge image — Professional dashboard"
+            ><img
+              src="images/work/monitoring-small.webp"
+              alt="Meal, activity and progress views for professionals"
+              width="680"
+              height="465"
+              loading="lazy" /></a>
+        </div>
       </section>
       <nav class="next" aria-label="Case studies">
         <a href="index.html#work">Back to Work</a

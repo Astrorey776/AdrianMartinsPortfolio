@@ -6,7 +6,7 @@
     <title>CN Cornellà — Adrián Martín</title>
     <meta
       name="description"
-      content="How I reorganised competitions, results and documents in version 2.0."
+      content="How I helped swimmers and families find club documents without searching through WhatsApp."
     />
     <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
@@ -27,11 +27,11 @@
         <div>
           <h1>CN Cornellà</h1>
           <p>
-            At the club where I coach, swimmers and families need schedules, results and documents throughout
-            the season. I designed and built the app that brings them together.
+            At the swimming club where I coach, we used to share documents on WhatsApp. Finding a race list
+            meant searching through the chat.
           </p>
           <p class="role">
-            I designed the screens, wrote the code and set up cloud syncing for iOS and Android.
+            I designed and built the iOS and Android app that brings schedules, race lists and results together.
           </p>
         </div>
         <div class="stage pool">
@@ -61,111 +61,19 @@
       </div>
       <section class="decision grid">
         <div>
-          <h2>The team calendar comes first</h2>
-          <p>
-            Before a meet, swimmers need to know when to be at the pool. In my first release, the calendar had
-            the same weight as five other options. Even the team name had to compete with a photograph.
-          </p>
-          <p>
-            For version 2.0, I gave <span lang="ca">Calendari</span> the full first row. I moved the team name
-            onto a plain background and paired each label with an icon so that returning swimmers could
-            recognise a destination by sight.
-          </p>
-        </div>
-        <div class="sequence">
-          <figure>
-            <a
-              class="zoom"
-              data-zoom
-              href="images/work/masters-old.webp"
-              aria-label="Enlarge image — Six identical green buttons under the Màster team photo"
-              ><img
-                src="images/work/masters-old.webp"
-                width="650"
-                height="1367"
-                alt="Six identical green buttons under the Màster team photo"
-                class="phone"
-                loading="lazy"
-            /></a>
-            <figcaption>1.0 · Six equal choices.</figcaption>
-          </figure>
-          <figure>
-            <a
-              class="zoom"
-              data-zoom
-              href="images/work/masters.webp"
-              aria-label="Enlarge image — The calendar spans the first row of the Masters menu"
-              ><img
-                src="images/work/masters.webp"
-                width="680"
-                height="1430"
-                alt="The calendar spans the first row of the Masters menu"
-                class="phone"
-                loading="lazy"
-            /></a>
-            <figcaption>2.0 · One starting point for dates.</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="decision grid">
-        <div>
-          <h2>Two meets on the same day</h2>
-          <p>
-            A date alone won’t tell a family where to go. On 8 November, two groups start at 14:45 at
-            different pools. The group and venue matter as much as the time.
-          </p>
-          <p>
-            I replaced the floating list with a panel at the bottom of the calendar. When you select a day,
-            the month stays in view. Each event now has its own heading, pool, time and group. The dots
-            connect the entries to the selected date.
-          </p>
-        </div>
-        <div class="sequence">
-          <figure>
-            <a
-              class="zoom"
-              data-zoom
-              href="images/work/events-old.webp"
-              aria-label="Enlarge image — October calendar behind a centred list of Copa Catalana entries"
-              ><img
-                src="images/work/events-old.webp"
-                width="680"
-                height="1423"
-                alt="October calendar behind a centred list of Copa Catalana entries"
-                class="phone"
-                loading="lazy"
-            /></a>
-            <figcaption>1.0 · A pop-up covers most of the month.</figcaption>
-          </figure>
-          <figure>
-            <a
-              class="zoom"
-              data-zoom
-              href="images/work/events.webp"
-              aria-label="Enlarge image — The Aleví and Prebenjamí groups have different venues on 8 November"
-              ><img
-                src="images/work/events.webp"
-                width="680"
-                height="1423"
-                alt="The Aleví and Prebenjamí groups have different venues on 8 November"
-                class="phone"
-                loading="lazy"
-            /></a>
-            <figcaption>2.0 · Compare venues without leaving the calendar.</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="decision grid">
-        <div>
           <h2>Finding the right document</h2>
           <p>
-            Checking a race list is a different task from finding a date. A parent may already know the meet
-            and just need the PDF. I kept that route on the team screen.
+            I put race lists on the team screen so families could go straight to a document without
+            remembering the date of the meet.
           </p>
           <p>
-            From <span lang="ca">Llistes</span>, a swimmer can distinguish the federation link from the PDF
-            for the first league meet. After the race, <span lang="ca">Resultats</span> sits beside
-            <span lang="ca">Llistes</span> in the same team menu.
+            From the team menu, open <span lang="ca">Llistes</span> and select the PDF for the first league
+            meet. After the race, return to the same menu and choose <span lang="ca">Resultats</span> beside
+            <span lang="ca">Llistes</span>.
+          </p>
+          <p>
+            The app is used daily at our 300-member club. Since we brought documents into the app, we’ve had
+            fewer WhatsApp enquiries and spent less time on admin.
           </p>
         </div>
         <div class="sequence">
@@ -183,7 +91,7 @@
                 class="phone"
                 loading="lazy"
             /></a>
-            <figcaption>Team menu · Choose Llistes.</figcaption>
+            <figcaption>Open <span lang="ca">Llistes</span> from the team menu.</figcaption>
           </figure>
           <figure>
             <a
@@ -199,12 +107,116 @@
                 class="phone"
                 loading="lazy"
             /></a>
-            <figcaption>Race lists · Look for the PDF icon.</figcaption>
+            <figcaption>The PDF icon marks the race list on the right.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="decision grid">
+        <div>
+          <h2>The team calendar comes first</h2>
+          <p>
+            For swimmers planning their next meet, the date comes first. In the original menu, the
+            calendar was one of six identical buttons. The team name was hard to read over a photo.
+          </p>
+          <p>
+            After feedback from the club, I gave <span lang="ca">Calendari</span> the full first row. I moved the team name
+            onto a plain background and paired each label with an icon so that returning swimmers could
+            recognise a destination by sight.
+          </p>
+        </div>
+        <div class="sequence">
+          <figure>
+            <figcaption>Version 1.0 · Six equal choices</figcaption>
+            <a
+              class="zoom"
+              data-zoom
+              href="images/work/masters-old.webp"
+              aria-label="Enlarge image — Six identical green buttons under the Màster team photo"
+              ><img
+                src="images/work/masters-old.webp"
+                width="650"
+                height="1367"
+                alt="Six identical green buttons under the Màster team photo"
+                class="phone"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>Version 2.0 · Calendar first</figcaption>
+            <a
+              class="zoom"
+              data-zoom
+              href="images/work/masters.webp"
+              aria-label="Enlarge image — The calendar spans the first row of the Masters menu"
+              ><img
+                src="images/work/masters.webp"
+                width="680"
+                height="1430"
+                alt="The calendar spans the first row of the Masters menu"
+                class="phone"
+                loading="lazy"
+            /></a>
+          </figure>
+        </div>
+      </section>
+      <section class="decision grid">
+        <div>
+          <h2>Two meets on the same day</h2>
+          <p>
+            On 8 November, the Aleví and Prebenjamí groups both start at 14:45. One swims at CN Cornellà,
+            the other at Can Millars. Checking the time alone could send a family to the wrong pool.
+          </p>
+          <p>
+            I moved the list from a pop-up to the bottom of the calendar. Selecting a day keeps the date
+            visible above the panel. I put each group in bold and listed the pool and start time together
+            so families could check both at a glance.
+          </p>
+        </div>
+        <div class="sequence">
+          <figure>
+            <figcaption>Version 1.0 · Centred pop-up</figcaption>
+            <a
+              class="zoom"
+              data-zoom
+              href="images/work/events-old.webp"
+              aria-label="Enlarge image — October calendar behind a centred list of Copa Catalana entries"
+              ><img
+                src="images/work/events-old.webp"
+                width="680"
+                height="1423"
+                alt="October calendar behind a centred list of Copa Catalana entries"
+                class="phone"
+                loading="lazy"
+            /></a>
+          </figure>
+          <figure>
+            <figcaption>Version 2.0 · Day panel</figcaption>
+            <a
+              class="zoom"
+              data-zoom
+              href="images/work/events.webp"
+              aria-label="Enlarge image — The Aleví and Prebenjamí groups have different venues on 8 November"
+              ><img
+                src="images/work/events.webp"
+                width="680"
+                height="1423"
+                alt="The Aleví and Prebenjamí groups have different venues on 8 November"
+                class="phone"
+                loading="lazy"
+            /></a>
           </figure>
         </div>
       </section>
       <section class="gallery">
-        <h2>Release notes in pictures</h2>
+        <h2>CN Cornellà on iOS and Android</h2>
+        <p>
+          I designed the flows in Figma and built the app in Flutter. Google Play reported
+          125 monthly active Android devices.
+        </p>
+        <p class="links">
+          <a href="https://apps.apple.com/es/app/cn-cornellà/id6737766358?l=ca">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=com.cncornellaapp.flutterbase">Google Play</a>
+        </p>
         <div class="plates">
           <a
             class="zoom"
@@ -260,20 +272,14 @@
       <section class="ending">
         <h2>From one club to SwimHub</h2>
         <p>
-          We use the app at CN Cornellà. Feedback from the club informed the second release. I haven’t
-          measured how much faster families can find a race list.
+          I’m now adapting the app for other clubs through SwimHub. Each club can have its own identity,
+          but the bigger design challenge is deciding who can do what.
         </p>
         <p>
-          With SwimHub, I’m taking the idea beyond a single club. The calendar and document structure can be
-          shared. The next question is how much control each club needs over team names, staff permissions and
-          visual identity.
+          I’m defining separate permissions for administrators, coaches and members while keeping the
+          calendar and document structure consistent.
         </p>
-        <p>
-          All the screens here show CN Cornellà. You can find the club app on the
-          <a href="https://apps.apple.com/es/app/cn-cornellà/id6737766358?l=ca">App Store</a> and
-          <a href="https://play.google.com/store/apps/details?id=com.cncornellaapp.flutterbase">Google Play</a
-          >.
-        </p>
+        <p class="role">SwimHub is in development. All the screens in this case study show CN Cornellà.</p>
       </section>
       <nav class="next" aria-label="Case studies">
         <a href="index.html#work">Back to Work</a
